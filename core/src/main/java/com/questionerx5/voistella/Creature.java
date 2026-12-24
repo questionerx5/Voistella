@@ -2,7 +2,7 @@
 package com.questionerx5.voistella;
 
 import java.util.Arrays;
-import java.util.Map;
+import java.util.Map.Entry;
 
 import com.github.tommyettinger.ds.EnumMap;
 import com.github.tommyettinger.ds.ObjectDeque;
@@ -269,7 +269,7 @@ public class Creature extends Entity{
             }
             // Remove entities that aren't where they were remembered to be.
             ObjectSet<Entity> toRemove = new ObjectSet<>();
-            for(Map.Entry<Entity, Coord> entity : memEntities().entrySet()){
+            for(Entry<Entity, Coord> entity : memEntities().entrySet()){
                 if(canSee(entity.getValue()) &&
                    !(entity.getKey().level() == lastNonNullLevel && canSee(entity.getKey().pos()))){
                     toRemove.add(entity.getKey());

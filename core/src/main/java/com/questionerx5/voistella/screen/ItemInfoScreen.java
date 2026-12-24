@@ -14,16 +14,17 @@ public class ItemInfoScreen extends BaseScreen{
         super(superScreen.game);
         this.superScreen = superScreen;
 
-        display = new ObjectList<>();
+        display = new ObjectList<>(); // TODO this stuff is gonna need to change as i add more things
         display.add(item.glyph() + " " + item.name());
         if(item.equippableComponent != null){
-            display.add("Damage: " + item.equippableComponent.attack.damage);
+            display.add("It is a " + item.equippableComponent.slot.toString().toLowerCase() + ".");
+            display.add("It does " + item.equippableComponent.attack.damage + " damage.");
             if(item.equippableComponent.attack.range != 1.5){
-                display.add("Range: " + item.equippableComponent.attack.range);
+                display.add("It has " + item.equippableComponent.attack.range + " tiles range.");
             }
         }
         if(item.potionComponent != null){
-            display.add("Can be consumed");
+            display.add("It can be consumed.");
         }
     }
 

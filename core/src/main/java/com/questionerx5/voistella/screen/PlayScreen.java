@@ -1,6 +1,6 @@
 package com.questionerx5.voistella.screen;
 
-import java.util.Map;
+import java.util.Map.Entry;
 
 import com.github.tommyettinger.digital.MathTools;
 import com.github.tommyettinger.ds.ObjectList;
@@ -132,7 +132,7 @@ public class PlayScreen extends BaseScreen{
                 game.drawText(drawX, drawY, e.glyph(), e.color());
             }
         }
-        for(Map.Entry<Entity, Coord> entry : player.memEntities().entrySet()){
+        for(Entry<Entity, Coord> entry : player.memEntities().entrySet()){
             final float drawX = entry.getValue().x - left;
             final float drawY = entry.getValue().y - top + MESSAGE_LINES;
             final Entity entity = entry.getKey();
@@ -360,9 +360,11 @@ public class PlayScreen extends BaseScreen{
                 }
                 break;
             }
-            /*case 'l': {
-                return new LookScreen(this, player.pos().x, player.pos().y, player);
-            }*/
+            case 'l': {
+                final int left = player.pos().x - Main.COLUMNS / 2;
+                final int top = player.pos().y + (-Main.ROWS + MESSAGE_LINES + LOWER_UI_LINES) / 2;
+                return new LookScreen(this, -left, -top + MESSAGE_LINES, player);
+            }
             case 's': {
                 final int left = player.pos().x - Main.COLUMNS / 2;
                 final int top = player.pos().y + (-Main.ROWS + MESSAGE_LINES + LOWER_UI_LINES) / 2;
