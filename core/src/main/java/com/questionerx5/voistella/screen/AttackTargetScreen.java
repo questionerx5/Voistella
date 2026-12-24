@@ -10,7 +10,7 @@ public class AttackTargetScreen extends TargetScreen{
     private Creature player;
     private boolean lineBlocked;
 
-    protected AttackTargetScreen(BaseScreen superScreen, Creature player, int offX, int offY){
+    public AttackTargetScreen(BaseScreen superScreen, Creature player, int offX, int offY){
         this.player = player;
         ObjectList<Coord> targetableCreatures = new ObjectList<>();
         for(Creature c : player.level().creatures()){

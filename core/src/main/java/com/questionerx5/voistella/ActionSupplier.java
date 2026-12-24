@@ -35,7 +35,7 @@ public interface ActionSupplier<T extends Actor>{
             if(c.tracksEntities()){
                 // Check memories.
                 // Iterate in level creature order to ensure determinism.
-                //TODO: maybe should target last known position instead
+                //TODO: maybe should target last known position instead, this gives up too easily when player leaves sight
                 c.getVisible();
                 for(Creature creature : c.level().creatures()){
                     if(!c.memEntities().containsKey(creature)){

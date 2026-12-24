@@ -1,4 +1,4 @@
-//TODO: New library is untested
+//TODO: New library is untested (though what do i actually need to test with it?)
 package com.questionerx5.voistella;
 
 import java.util.Arrays;

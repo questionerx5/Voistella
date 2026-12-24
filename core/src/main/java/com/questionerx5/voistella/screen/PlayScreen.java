@@ -360,10 +360,12 @@ public class PlayScreen extends BaseScreen{
             }
             /*case 'l': {
                 return new LookScreen(this, player.pos().x, player.pos().y, player);
-            }
-            case 's': {
-                return new SkillSelectScreen(this, player);
             }*/
+            case 's': {
+                final int left = player.pos().x - Main.COLUMNS / 2;
+                final int top = player.pos().y + (-Main.ROWS + MESSAGE_LINES + LOWER_UI_LINES) / 2;
+                return new SkillSelectScreen(this, player, -left, -top + MESSAGE_LINES);
+            }
         }
         return null;
     }

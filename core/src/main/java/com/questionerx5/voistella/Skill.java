@@ -30,7 +30,7 @@ public class Skill extends Countdown{
 
             }
         }
-        if(manaCost != 0 && staminaCost != 0 && cooldown == 0){
+        if(manaCost == 0 && staminaCost == 0 && cooldown == 0){
             costs = "free";
         }
         else{

@@ -1,4 +1,6 @@
 package com.questionerx5.voistella;
+// look there's nowhere better to put this
+// TODO: Make formatting consistent (no spaces between identifier and left curly parenthesis, not sure for newline at EOF)
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
@@ -85,6 +87,8 @@ public class Main extends Game{
         batch.dispose();
         font.dispose();
     }
+
+    // TODO: Have this use a camera (so I don't need to pass in left/top of screen into TargetScreens)
 
     /** Fills a grid square with a solid color.
      * @param color The color, as an int from {@link com.github.yellowstonegames.core.DescriptiveColorRgb}

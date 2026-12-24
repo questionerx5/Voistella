@@ -40,22 +40,7 @@ public abstract class SelectScreen extends BaseScreen{ // TODO readd caption
 
         game.fillRect(0, 0, PANEL_WIDTH, Main.ROWS, Palette.DARKER_GREY);
         if(nonNullChoices > OPTIONS_PER_PAGE){
-            StringBuilder pageText = new StringBuilder();
-            if(firstPage()){
-                pageText.append("  ");
-            }
-            else{
-                pageText.append("< ");
-            }
-            pageText.append("page ");
-            pageText.append(page + 1);
-            if(lastPage()){
-                pageText.append("  ");
-            }
-            else{
-                pageText.append(" >");
-            }
-            game.drawText(3, 0, pageText.toString());
+            game.drawText(3, 0, (firstPage() ? "  " : "< ") + "page " + (page + 1) + (lastPage() ? "  " : " >"));
         }
 
         int y = 2;
