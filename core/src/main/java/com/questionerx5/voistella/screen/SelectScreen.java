@@ -17,12 +17,19 @@ public abstract class SelectScreen extends BaseScreen{ // TODO readd caption
     protected BaseScreen superScreen;
     private int page;
     protected final String[] choices;
+    private int nonNullChoices;
 
     protected SelectScreen(BaseScreen superScreen, String[] choices){
         super(superScreen.game);
         this.superScreen = superScreen;
         page = 0;
         this.choices = choices;
+        nonNullChoices = 0;
+        for(String choice : choices){
+            if(choice != null){
+                nonNullChoices++;
+            }
+        }
     }
 
     protected abstract BaseScreen action(int index);
@@ -32,8 +39,23 @@ public abstract class SelectScreen extends BaseScreen{ // TODO readd caption
         superScreen.render(delta);
 
         game.fillRect(0, 0, PANEL_WIDTH, Main.ROWS, Palette.DARKER_GREY);
-        if(choices.length > OPTIONS_PER_PAGE){
-            game.drawText(1, 0, "page " + (page + 1));
+        if(nonNullChoices > OPTIONS_PER_PAGE){
+            StringBuilder pageText = new StringBuilder();
+            if(firstPage()){
+                pageText.append("  ");
+            }
+            else{
+                pageText.append("< ");
+            }
+            pageText.append("page ");
+            pageText.append(page + 1);
+            if(lastPage()){
+                pageText.append("  ");
+            }
+            else{
+                pageText.append(" >");
+            }
+            game.drawText(3, 0, pageText.toString());
         }
 
         int y = 2;
@@ -52,13 +74,13 @@ public abstract class SelectScreen extends BaseScreen{ // TODO readd caption
             return superScreen;
         }
         if(key == SquidInput.LEFT_ARROW){
-            if(page > 0){
+            if(!firstPage()){
                 page--;
             }
             return this;
         }
         if(key == SquidInput.RIGHT_ARROW){
-            if((page + 1) * OPTIONS_PER_PAGE < choices.length){
+            if(!lastPage()){
                 page++;
             }
             return this;
@@ -73,5 +95,12 @@ public abstract class SelectScreen extends BaseScreen{ // TODO readd caption
             return this;
         }
         return action(index);
+    }
+
+    private boolean firstPage(){
+        return page <= 0;
+    }
+    private boolean lastPage(){
+        return (page + 1) * OPTIONS_PER_PAGE >= nonNullChoices;
     }
 }

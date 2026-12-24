@@ -197,6 +197,8 @@ public class PlayScreen extends BaseScreen{
                     currentEvent = null;
                     continue;
                 }
+                // TODO: draw things in the dying animation so that they don't disappear before the projectile hits them
+                // ...actually need to not draw their drops either.
                 glider = switch(currentEvent.type){
                     case BUMP -> {
                         if(!player.canSee(currentEvent.prevPos)){
@@ -312,7 +314,7 @@ public class PlayScreen extends BaseScreen{
                 player.setNextAction(new WaitAction());
                 break;
             }
-            case 'f': { // TODO don't let the player do this while animating!
+            case 'f': { // TODO don't let the player do this while animating! enemies could move out of the way
                 final int left = player.pos().x - Main.COLUMNS / 2; // assume no animation
                 final int top = player.pos().y + (-Main.ROWS + MESSAGE_LINES + LOWER_UI_LINES) / 2;
                 return new AttackTargetScreen(this, player, -left, -top + MESSAGE_LINES);
@@ -351,10 +353,7 @@ public class PlayScreen extends BaseScreen{
                         player.setNextAction(new PickupAction(items.get(0)));
                     }
                     else{
-                        player.setNextAction(new PickupAction(items.get(0)));
-                        //TODO readd
-                        //Item[] itemsArray = items.toArray(new Item[0]);
-                        //return new ItemSelectScreen(this, items.toArray(new Item[0]), player, "On ground");
+                        return new ItemSelectScreen(this, items.toArray(new Item[0]), player); // "On ground"
                     }
                 }
                 break;
