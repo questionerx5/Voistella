@@ -153,22 +153,24 @@ public class PlayScreen extends BaseScreen{
 
         game.fillRect(0, Main.ROWS - LOWER_UI_LINES, Main.COLUMNS, LOWER_UI_LINES, Palette.DARK_GREY);
 
-        String stats = String.format("HP: %d/%d", player.health(), player.maxHealth());
+        // yeah, this stuff isn't grid-aligned but who cares
         game.fillRect(1, Main.ROWS - 2, BAR_LENGTH, 1, Palette.BLACK); // drawing over the same area twice, oh well
-        // decimal? breaks grid but who cares >:)
         game.fillRect(1, Main.ROWS - 2, (float) BAR_LENGTH * player.health() / player.maxHealth(), 1, Palette.LIME);
-        // BAR_LENGTH / 2: halfway across the bar
-        // -stats.length() / 2: go back half of the text's length
+
+        game.fillRect(BAR_LENGTH + 2, Main.ROWS - 2, BAR_LENGTH, 1, Palette.BLACK);
+        game.fillRect(BAR_LENGTH + 2, Main.ROWS - 2, (float) BAR_LENGTH * player.mana() / player.maxMana(), 1, Palette.SKY);
+
+        game.fillRect(BAR_LENGTH * 2 + 3, Main.ROWS - 2, BAR_LENGTH, 1, Palette.BLACK);
+        game.fillRect(BAR_LENGTH * 2 + 3, Main.ROWS - 2, (float) BAR_LENGTH * player.stamina() / player.maxStamina(), 1, Palette.SALMON);
+
+        String stats = String.format("HP: %d/%d", player.health(), player.maxHealth());
+        // halfway across the bar, then go back half of the text's length, then distribute
         game.drawText((BAR_LENGTH - stats.length()) / 2f + 1, Main.ROWS - 2, stats);
 
         stats = String.format("MP: %d/%d", player.mana(), player.maxMana());
-        game.fillRect(BAR_LENGTH + 2, Main.ROWS - 2, BAR_LENGTH, 1, Palette.BLACK);
-        game.fillRect(BAR_LENGTH + 2, Main.ROWS - 2, (float) BAR_LENGTH * player.mana() / player.maxMana(), 1, Palette.SKY);
         game.drawText((BAR_LENGTH - stats.length()) / 2f + BAR_LENGTH + 2, Main.ROWS - 2, stats);
 
         stats = String.format("SP: %d/%d", player.stamina(), player.maxStamina());
-        game.fillRect(BAR_LENGTH * 2 + 3, Main.ROWS - 2, BAR_LENGTH, 1, Palette.BLACK);
-        game.fillRect(BAR_LENGTH * 2 + 3, Main.ROWS - 2, (float) BAR_LENGTH * player.stamina() / player.maxStamina(), 1, Palette.SALMON);
         game.drawText((BAR_LENGTH - stats.length()) / 2f + BAR_LENGTH * 2 + 3, Main.ROWS - 2, stats);
     }
 
