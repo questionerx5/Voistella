@@ -1,4 +1,3 @@
-//TODO: New library is untested (though what do i actually need to test with it?)
 package com.questionerx5.voistella;
 
 import java.util.Arrays;
@@ -11,7 +10,7 @@ import com.github.tommyettinger.ds.ObjectObjectMap;
 import com.github.tommyettinger.ds.ObjectSet;
 import com.github.yellowstonegames.grid.Coord;
 import com.github.yellowstonegames.grid.CoordSet;
-import com.github.yellowstonegames.grid.FOV; // TODO implement symmetric shadowcasting instead (https://www.albertford.com/shadowcasting)
+import com.github.yellowstonegames.grid.FOV; // TODO: implement symmetric shadowcasting instead (https://www.albertford.com/shadowcasting)
 import com.github.yellowstonegames.grid.Measurement;
 import com.github.yellowstonegames.grid.Radius;
 import com.github.yellowstonegames.grid.Region;
@@ -157,7 +156,7 @@ public class Creature extends Entity{
         equipped.put(item.equippableComponent.slot, item);
         return true;
     }
-    public boolean unequip(Item item){
+    public boolean unequip(Item item){ // TODO something about these overloads feel off
         if(item.equippableComponent == null || item != equipped.get(item.equippableComponent.slot)){
             return false;
         }
@@ -329,7 +328,7 @@ public class Creature extends Entity{
         CoordSet goals = new CoordSet();
         // Find nearby places to run to.
         Region nearby = new Region(pos, level.width(), level.height());
-        for(int i = 0; i < 4; i++){
+        for(int i = 0; i < 4; i++){ // TODO: DijkstraMap::partialScan?
             nearby.expand8way();
             CoordSet toRemove = new CoordSet();
             //TODO: use a Region for part of this?
