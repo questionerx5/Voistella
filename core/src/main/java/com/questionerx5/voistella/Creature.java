@@ -313,7 +313,7 @@ public class Creature extends Entity{
     public ObjectDeque<Coord> pathTo(ObjectList<Coord> destinations){
         return pathTo(destinations.toArray(new Coord[0]));
     }
-    public ObjectDeque<Coord> pathAway(ObjectList<Coord> fears){
+    public ObjectDeque<Coord> pathAway(ObjectList<Coord> fears){ // TODO: Try to stay out of enemy attack range
         CoordSet creatures = new CoordSet();
         for(Creature creature : level.creatures()){
             if(creature != this){

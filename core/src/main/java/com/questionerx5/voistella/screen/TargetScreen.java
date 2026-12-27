@@ -17,7 +17,7 @@ public abstract class TargetScreen extends BaseScreen{ // TODO: caption
     protected Collection<Coord> highlightArea;
     private boolean lastValid;
     protected ObjectDeque<Coord> line;
-    protected ObjectList<Coord> tabTargets;
+    private ObjectList<Coord> tabTargets;
     protected int tabTargetIndex;
 
     private static final int VALID_COLOR = DescriptiveColorRgb.setAlpha(Palette.MAGENTA, 0.4f);
@@ -48,13 +48,17 @@ public abstract class TargetScreen extends BaseScreen{ // TODO: caption
     }
 
     protected TargetScreen(BaseScreen superScreen, Coord origin, int offX, int offY){
-        this(superScreen, origin, origin, offX, offY);
+        this(superScreen, origin, null, offX, offY);
     }
-    protected TargetScreen(BaseScreen superScreen, Coord origin, Coord target, int offX, int offY){
+    protected TargetScreen(BaseScreen superScreen, Coord origin, ObjectList<Coord> tabTargets, int offX, int offY){
         super(superScreen.game);
         this.superScreen = superScreen;
         this.origin = origin;
-        this.target = target;
+        if(tabTargets != null){
+            tabTargets.sort((a, b) -> Float.compare(a.distanceSq(origin), b.distanceSq(origin)));
+        }
+        this.target = tabTargets == null || tabTargets.isEmpty() ? origin : tabTargets.get(0);
+        this.tabTargets = tabTargets;
         this.offX = offX;
         this.offY = offY;
         line = new ObjectDeque<>();

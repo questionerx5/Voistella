@@ -12,7 +12,13 @@ public class LookScreen extends TargetScreen{
 
     public LookScreen(BaseScreen superScreen, int offX, int offY, Creature player){
         this.player = player;
-        super(superScreen, player.pos(), offX, offY);
+        ObjectList<Coord> targetables = new ObjectList<>();
+        for(Coord c : player.memEntities().values()){
+            if(!targetables.contains(c)){
+                targetables.add(c);
+            }
+        }
+        super(superScreen, player.pos(), targetables, offX, offY);
     }
 
     @Override

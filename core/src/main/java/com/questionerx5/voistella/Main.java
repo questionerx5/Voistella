@@ -1,6 +1,6 @@
 package com.questionerx5.voistella;
 // look there's nowhere better to put this
-// TODO: Make formatting consistent (no spaces between identifier and left curly parenthesis, not sure for newline at EOF)
+// TODO: Go through files, make formatting consistent (no spaces between identifier and left curly parenthesis, not sure for newline at EOF)
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;

@@ -20,8 +20,7 @@ public class AttackTargetScreen extends TargetScreen{
                 targetableCreatures.add(c.pos());
             }
         }
-        super(superScreen, player.pos(), targetableCreatures.isEmpty() ? player.pos() : targetableCreatures.get(0), offX, offY);
-        tabTargets = targetableCreatures;
+        super(superScreen, player.pos(), targetableCreatures, offX, offY);
         highlightArea = getCircle(player.pos(), player.attack().range);
     }
 
