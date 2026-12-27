@@ -8,7 +8,6 @@ import com.github.yellowstonegames.core.DescriptiveColorRgb;
 import com.github.yellowstonegames.grid.Coord;
 import com.github.yellowstonegames.press.SquidInput;
 import com.github.yellowstonegames.smooth.*;
-import com.questionerx5.voistella.ActorFactory;
 import com.questionerx5.voistella.Creature;
 import com.questionerx5.voistella.DisplayEvent;
 import com.questionerx5.voistella.DisplayEvent.EventType;
@@ -22,6 +21,7 @@ import com.questionerx5.voistella.RNGVars;
 import com.questionerx5.voistella.Tile;
 import com.questionerx5.voistella.World;
 import com.questionerx5.voistella.action.*;
+import com.questionerx5.voistella.content.Creatures;
 import com.questionerx5.voistella.worldgen.WorldConstructor;
 
 public class PlayScreen extends BaseScreen{
@@ -71,12 +71,10 @@ public class PlayScreen extends BaseScreen{
         super(game);
         RNGVars.init();
         messages = new ObjectList<>();
-        world = WorldConstructor.generate(ActorFactory.creature("player").makePlayer(messages));
+        world = WorldConstructor.generate(Creatures.getCopy("test:player").makePlayer(messages));
         player = WorldConstructor.player();
         events = new ObjectList<>();
         world.setEvents(events);
-        Level finalLevel = world.level(3);
-        ActorFactory.gameEnder(finalLevel, finalLevel.openPoint());
     }
 
     @Override

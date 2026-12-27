@@ -8,7 +8,7 @@ import com.questionerx5.voistella.EnemyMemory;
 import com.questionerx5.voistella.Level;
 import com.questionerx5.voistella.PlayerMemory;
 
-public class CreatureData extends EntityData<Creature>{
+public class CreatureData extends EntityData<Creature>{ // TODO make immutable (record?)
     private ActionSupplier<? super Creature> ai;
     private int maxHp;
     private int attack;

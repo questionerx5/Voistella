@@ -1,14 +1,18 @@
-package com.questionerx5.voistella;
+package com.questionerx5.voistella.content;
 
 import com.github.tommyettinger.ds.ObjectObjectMap;
-import com.github.yellowstonegames.grid.Coord;
-import com.questionerx5.voistella.component.feature.*;
-import com.questionerx5.voistella.component.item.*;
-import com.questionerx5.voistella.data.*;
+import com.questionerx5.voistella.ActionSupplier;
+import com.questionerx5.voistella.Creature;
+import com.questionerx5.voistella.Effect;
+import com.questionerx5.voistella.Palette;
+import com.questionerx5.voistella.StatEffect;
+import com.questionerx5.voistella.StatMod;
+import com.questionerx5.voistella.data.CreatureData;
+import com.questionerx5.voistella.data.SkillData;
 
-public class ActorFactory{
+public class Creatures{
     private static ObjectObjectMap<String, CreatureData> creatures;
-    public static CreatureData creature(String id){
+    public static CreatureData get(String id){
         initCreatures();
         CreatureData result = creatures.get(id);
         if(result == null){
@@ -16,13 +20,13 @@ public class ActorFactory{
         }
         return result;
     }
-    public static CreatureData creatureCopy(String id){
-        return new CreatureData(creature(id));
+    public static CreatureData getCopy(String id){
+        return new CreatureData(get(id));
     }
     private static void initCreatures(){
         if(creatures == null){
             creatures = new ObjectObjectMap<>();
-            creatures.put("player",
+            creatures.put("test:player",
                 new CreatureData('@', Palette.WHITE, "cursed monstrosity",
                 ActionSupplier.WANDER, false,
                 20, 2, 100).setAlly(true)
@@ -85,56 +89,5 @@ public class ActorFactory{
         }
     }
 
-    private static ObjectObjectMap<String, ItemData> items;
-    public static ItemData item(String name){
-        initItems();
-        return items.get(name);
-    }
-    private static void initItems(){
-        if(items == null){
-            items = new ObjectObjectMap<>();
-            items.put("junk",
-                new ItemData(',', Palette.BROWN, "junk")
-            );
-            items.put("sword",
-                new ItemData(')', Palette.WHITE, "sword")
-                .setEquippableComponent(new EquippableComponent(new Attack(6), EquipSlot.WEAPON))
-            );
-            items.put("bow",
-                new ItemData(')', Palette.BROWN, "bow")
-                .setEquippableComponent(new EquippableComponent(new Attack(2, 4.5), EquipSlot.WEAPON))
-            );
-            items.put("health potion",
-                new ItemData('!', Palette.RED, "health potion")
-                .setPotionComponent(new PotionComponent(new Effect(ActionSupplier.HEAL(10))))
-            );
-            items.put("regen potion",
-                new ItemData('!', Palette.MAGENTA, "regen potion")
-                .setPotionComponent(new PotionComponent(new Effect(20, ActionSupplier.HEAL(1))))
-            );
-            items.put("delayed health potion",
-                new ItemData('!', Palette.SALMON, "delayed health potion")
-                .setPotionComponent(new PotionComponent(new Effect(10, null, ActionSupplier.HEAL(20))))
-            );
-        }
-    }
-
-    public static Feature gameEnder(Level level, Coord pos){
-        Feature feature = new Feature(level, pos, 'O', Palette.LIME, "victory podium");
-        level.addFeature(feature);
-        feature.winComponent = new WinComponent();
-        return feature;
-    }
-    public static Feature stairsDown(Level level, Coord pos, Level destinationLevel, Coord destinationCoord){
-        Feature feature = new Feature(level, pos, '>', Palette.WHITE, "stairs leading down");
-        level.addFeature(feature);
-        feature.levelChangeComponent = new LevelChangeComponent(destinationCoord, destinationLevel, false);
-        return feature;
-    }
-    public static Feature stairsUp(Level level, Coord pos, Level destinationLevel, Coord destinationCoord){
-        Feature feature = new Feature(level, pos, '<', Palette.WHITE, "stairs leading up");
-        level.addFeature(feature);
-        feature.levelChangeComponent = new LevelChangeComponent(destinationCoord, destinationLevel, true);
-        return feature;
-    }
+    private Creatures(){}
 }

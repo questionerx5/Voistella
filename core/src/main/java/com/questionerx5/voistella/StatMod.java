@@ -14,7 +14,7 @@ public class StatMod{
         this.amount = amount;
     }
 
-    static enum ModType{
+    public static enum ModType{
         FLAT_INCREASE, MULT_INCREASE, MULT
     }
 
