@@ -2,6 +2,7 @@ package com.questionerx5.voistella.screen;
 
 import com.questionerx5.voistella.Creature;
 import com.questionerx5.voistella.Entity;
+import com.questionerx5.voistella.Feature;
 import com.questionerx5.voistella.Item;
 
 public class EntityInfoSelectScreen extends SelectScreen{
@@ -28,7 +29,9 @@ public class EntityInfoSelectScreen extends SelectScreen{
         if(entity instanceof Item i){
             return new ItemInfoScreen(superScreen, i);
         }
-        // TODO: FeatureInfoScreen? then this should throw an exception
-        return superScreen;
+        if(entity instanceof Feature f){
+            return new FeatureInfoScreen(superScreen, f);
+        }
+        throw new RuntimeException("Unknown Entity subclass: " + entity.getClass());
     }
 }

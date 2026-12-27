@@ -137,9 +137,4 @@ public class ActorFactory{
         feature.levelChangeComponent = new LevelChangeComponent(destinationCoord, destinationLevel, true);
         return feature;
     }
-
-    public static Item junk(Level level, Coord pos){
-        ItemData item = new ItemData(',', Palette.BROWN, "junk");
-        return item.create(level, pos);
-    }
 }
