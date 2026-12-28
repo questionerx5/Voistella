@@ -52,7 +52,7 @@ public class ItemActionScreen extends SelectScreen{
             case "unequip" -> new UnequipAction(item);
             case "equip" -> new EquipAction(item);
             case "drink" -> new ConsumeAction(item);
-            default -> throw new RuntimeException("Action for \"" + choice + "\" not found");
+            default -> throw new RuntimeException("Unknown item action: " + choice);
         };
         if(item.inWorld() && !"pick up".equals(choice)){
             action = new RedirectAction(new PickupAction(item), action);

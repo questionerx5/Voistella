@@ -2,7 +2,8 @@ package com.questionerx5.voistella.screen;
 
 import java.util.Map.Entry;
 
-import com.github.tommyettinger.digital.MathTools;
+import com.badlogic.gdx.math.Vector2;
+import com.github.tommyettinger.digital.Interpolations;
 import com.github.tommyettinger.ds.ObjectList;
 import com.github.yellowstonegames.core.DescriptiveColorRgb;
 import com.github.yellowstonegames.grid.Coord;
@@ -138,6 +139,8 @@ public class PlayScreen extends BaseScreen{
                 game.drawText(drawX, drawY, entity.glyph(), DescriptiveColorRgb.darken(entity.color(), OUT_OF_VIEW_DARKEN));
             }
         }
+        // TODO: draw things in the dying animation so that they don't disappear before the projectile hits them
+        // ...actually need to not draw their drops either.
 
         game.fillRect(0, 0, Main.COLUMNS, MESSAGE_LINES, Palette.DARK_GREY);
         while(messages.size() > MESSAGE_LINES){
@@ -179,6 +182,10 @@ public class PlayScreen extends BaseScreen{
             game.drawText(drawX, drawY, glyph, color);
         }
     }
+    
+    private static boolean inDraw(float x, float y){
+        return x > -1 && x < Main.COLUMNS && y > MESSAGE_LINES - 1 && y < Main.ROWS - LOWER_UI_LINES;
+    }
 
     private void processWorld(){
         boolean requirePlayerInput = false;
@@ -197,55 +204,7 @@ public class PlayScreen extends BaseScreen{
                     currentEvent = null;
                     continue;
                 }
-                // TODO: draw things in the dying animation so that they don't disappear before the projectile hits them
-                // ...actually need to not draw their drops either.
-                glider = switch(currentEvent.type){
-                    case BUMP -> {
-                        if(!player.canSee(currentEvent.prevPos)){
-                            yield null;
-                        }
-                        var prevPos = currentEvent.prevPos;
-                        var newPos = currentEvent.newPos;
-                        float interpAmount = prevPos.equals(newPos) ? 1 : (0.4f / prevPos.distance(newPos));
-                        float bumpToX = MathTools.lerp(prevPos.x, newPos.x, interpAmount);
-                        float bumpToY = MathTools.lerp(prevPos.y, newPos.y, interpAmount);
-                        yield new DurationGlider(
-                            new SequenceGlider(
-                                new Glider[]{
-                                    new Glider(new Glider.Changer("x", prevPos.x, bumpToX),
-                                               new Glider.Changer("y", prevPos.y, bumpToY)),
-                                    new Glider(new Glider.Changer("x", bumpToX, prevPos.x),
-                                               new Glider.Changer("y", bumpToY, prevPos.y)),
-                                }, 
-                                new float[]{
-                                    1f,
-                                    1f
-                                }),
-                            0.125f
-                        );
-                    }
-
-                    case MOVE -> {
-                        if(!player.canSee(currentEvent.prevPos) && !player.canSee(currentEvent.newPos)){
-                            yield null;
-                        }
-                        yield new DurationGlider(
-                            new CoordGlider(currentEvent.prevPos, currentEvent.newPos),
-                            0.075f
-                        );
-                    }
-
-                    case PROJECTILE -> {
-                        if(!player.canSee(currentEvent.prevPos) && !player.canSee(currentEvent.newPos)){
-                            yield null;
-                        }
-                        yield new DurationGlider(
-                            new CoordGlider(currentEvent.prevPos, currentEvent.newPos),
-                            currentEvent.prevPos.distance(currentEvent.newPos) * 0.05f
-                        );
-                    }
-                    case HIT, DIE, PICKED_UP, LEAVE_LEVEL, ENTER_LEVEL, DROPPED -> null; // no animation needed
-                };
+                glider = makeGlider();
                 if(glider == null){
                     currentEvent = null;
                 }
@@ -256,8 +215,52 @@ public class PlayScreen extends BaseScreen{
         }
     }
 
-    private static boolean inDraw(float x, float y){
-        return x > -1 && x < Main.COLUMNS && y > MESSAGE_LINES - 1 && y < Main.ROWS - LOWER_UI_LINES;
+    private DurationGlider makeGlider(){
+        return switch(currentEvent.type){
+            case BUMP -> {
+                if(!player.canSee(currentEvent.prevPos)){
+                    yield null;
+                }
+                Vector2 prevPos = new Vector2(currentEvent.prevPos.x, currentEvent.prevPos.y);
+                Vector2 newPos = new Vector2(currentEvent.newPos.x, currentEvent.newPos.y);
+                float interpAmount = prevPos.equals(newPos) ? 1 : (0.4f / prevPos.dst(newPos));
+                Vector2 bumpTo = prevPos.cpy().lerp(newPos, interpAmount);
+                yield new DurationGlider(
+                    new SequenceGlider(
+                        new Glider[]{
+                            new VectorGlider(prevPos, bumpTo),
+                            new VectorGlider(bumpTo, prevPos),
+                        }, 
+                        new float[]{
+                            1f,
+                            1f
+                        },
+                        Interpolations.quadOut, null),
+                    0.15f
+                );
+            }
+
+            case MOVE -> {
+                if(!player.canSee(currentEvent.prevPos) && !player.canSee(currentEvent.newPos)){
+                    yield null;
+                }
+                yield new DurationGlider(
+                    new CoordGlider(Interpolations.quadInOut, null, currentEvent.prevPos, currentEvent.newPos),
+                    0.1f
+                );
+            }
+
+            case PROJECTILE -> {
+                if(!player.canSee(currentEvent.prevPos) && !player.canSee(currentEvent.newPos)){
+                    yield null;
+                }
+                yield new DurationGlider(
+                    new CoordGlider(currentEvent.prevPos, currentEvent.newPos),
+                    currentEvent.prevPos.distance(currentEvent.newPos) * 0.05f
+                );
+            }
+            case HIT, DIE, PICKED_UP, LEAVE_LEVEL, ENTER_LEVEL, DROPPED -> null; // no animation needed
+        };
     }
 
     @Override

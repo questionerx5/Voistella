@@ -6,7 +6,7 @@ import com.questionerx5.voistella.action.WaitAction;
 import com.questionerx5.voistella.component.item.*;
 
 public class Item extends Entity{
-    public EquippableComponent equippableComponent;
+    public EquippableComponent equippableComponent; // TODO: This doesn't seem very sustainable? Maybe check actual ECS implementations.
     public PotionComponent potionComponent;
 
     public Item(Level level, Coord pos, char glyph, int color, String name){
