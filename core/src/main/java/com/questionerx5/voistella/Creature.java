@@ -156,21 +156,25 @@ public class Creature extends Entity{
         equipped.put(item.equippableComponent.slot, item);
         return true;
     }
-    public boolean unequip(Item item){ // TODO something about these overloads feel off
+    public boolean unequip(Item item){
         if(item.equippableComponent == null || item != equipped.get(item.equippableComponent.slot)){
             return false;
         }
-        unequip(item.equippableComponent.slot);
+        unequip(item, item.equippableComponent.slot);
         return true;
     }
     public boolean unequip(EquipSlot slot){
-        if(equipped.get(slot) != null){
-            emitMessage("@Name unequip$ ~.", true, equipped.get(slot).articleName(false));
-            inventory.add(equipped.get(slot));
-            equipped.remove(slot);
-            return true;
+        Item item = equipped.get(slot);
+        if(item == null){
+            return false;
         }
-        return false;
+        unequip(item, slot);
+        return true;
+    }
+    private void unequip(Item item, EquipSlot slot){
+        emitMessage("@Name unequip$ ~.", true, item.articleName(false));
+        inventory.add(item);
+        equipped.remove(slot);
     }
 
     private boolean isAlly;
