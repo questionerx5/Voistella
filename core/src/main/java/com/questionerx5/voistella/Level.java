@@ -115,49 +115,6 @@ public class Level{
         items.remove(item);
     }
 
-    // TODO: is this better or worse than running multiple instanceofs?
-    // ...maybe polymorphism is better.
-    public void add(Actor actor){
-        // Check the Actor's type.
-        Class<? extends Actor> c = actor.getClass();
-        // Use the corresponding add* function.
-        if(c == Creature.class){
-            addCreature((Creature) actor);
-        }
-        else if(c == Feature.class){
-            addFeature((Feature) actor);
-        }
-        else if(c == Item.class){
-            addItem((Item) actor);
-        }
-        else if(actor instanceof Entity){
-            addEntity((Entity) actor);
-        }
-        else{
-            addActor(actor);
-        }
-    }
-    public void remove(Actor actor){
-        // Check the Actor's type.
-        Class<? extends Actor> c = actor.getClass();
-        // Use the corresponding remove* function.
-        if(c == Creature.class){
-            removeCreature((Creature) actor);
-        }
-        else if(c == Feature.class){
-            removeFeature((Feature) actor);
-        }
-        else if(c == Item.class){
-            removeItem((Item) actor);
-        }
-        else if(actor instanceof Entity){
-            removeEntity((Entity) actor);
-        }
-        else{
-            removeActor(actor);
-        }
-    }
-
     private ObjectList<DisplayEvent> events;
     public void setEvents(ObjectList<DisplayEvent> events){
         this.events = events;

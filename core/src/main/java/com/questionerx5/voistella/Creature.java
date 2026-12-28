@@ -453,7 +453,7 @@ public class Creature extends Entity{
     public void setLevel(Level level, Coord pos){
         setVisibleDirty();
         if(this.level != null){
-            this.level.removeCreature(this);
+            removeFromLevel(this.level);
             for(Actor actor : linkedActors){
                 this.level.removeActor(actor);
             }
@@ -462,12 +462,21 @@ public class Creature extends Entity{
         setPos(pos);
         if(level != null){
             lastNonNullLevel = level;
-            level.addCreature(this);
+            addToLevel(level);
             for(Actor actor : linkedActors){
                 level.addActor(actor);
             }
             initMap();
         } 
+    }
+    // These functions could be left unused (setLevel is overridden), but they must be defined.
+    @Override
+    protected void removeFromLevel(Level level){
+        level.removeCreature(this);
+    }
+    @Override
+    protected void addToLevel(Level level){
+        level.addCreature(this);
     }
 
     @Override

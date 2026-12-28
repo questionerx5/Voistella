@@ -22,15 +22,12 @@ public class Item extends Entity{
     }
 
     @Override
-    public void setLevel(Level level, Coord pos){
-        if(this.level != null){
-            this.level.removeItem(this);
-        }
-        this.level = level;
-        setPos(pos);
-        if(level != null){
-            level.addItem(this);
-        } 
+    protected void removeFromLevel(Level level){
+        level.removeItem(this);
+    }
+    @Override
+    protected void addToLevel(Level level){
+        level.addItem(this);
     }
 
     @Override

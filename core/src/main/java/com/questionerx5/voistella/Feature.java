@@ -42,15 +42,12 @@ public class Feature extends Entity{
     }
 
     @Override
-    public void setLevel(Level level, Coord pos){
-        if(this.level != null){
-            this.level.removeFeature(this);
-        }
-        this.level = level;
-        setPos(pos);
-        if(level != null){
-            level.addFeature(this);
-        } 
+    protected void removeFromLevel(Level level){
+        level.removeFeature(this);
+    }
+    @Override
+    protected void addToLevel(Level level){
+        level.addFeature(this);
     }
 
     @Override

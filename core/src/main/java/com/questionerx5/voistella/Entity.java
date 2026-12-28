@@ -60,17 +60,18 @@ public abstract class Entity extends Actor{
     public boolean inWorld(){
         return level != null;
     }
-    // Should be overridden to use something more specific than level.add/level.remove.
     public void setLevel(Level level, Coord pos){
         if(this.level != null){
-            this.level.remove(this);
+            removeFromLevel(this.level);
         }
         this.level = level;
-        setPos(pos); //TODO: is this the correct spot?
+        setPos(pos); //TODO: before or after the if statement? (could have setPos call this instead of the other way around)
         if(level != null){
-            level.add(this);
+            addToLevel(level);
         } 
     }
+    protected abstract void removeFromLevel(Level level);
+    protected abstract void addToLevel(Level level);
 
     public Entity(){
         setId();
