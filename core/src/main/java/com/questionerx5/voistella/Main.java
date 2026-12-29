@@ -140,9 +140,9 @@ public class Main extends Game{
             for(int i = 0; i < line.length(); i++){
                 if(line.charAt(i) == '['){
                     if(i != line.length() - 1 && line.charAt(i + 1) == '['){
-                        i++;
                         drawCharUncolored(x + charsDrawn, y + lineNum, '[');
                         charsDrawn++;
+                        i++;
                         continue;
                     }
                     int closePos = line.indexOf(']', i);
