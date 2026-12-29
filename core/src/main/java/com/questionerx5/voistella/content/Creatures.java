@@ -79,7 +79,7 @@ public class Creatures{
                 3, 2, 200)
             );
             creatures.put("test:helper",
-                new CreatureData('@', Palette.SKY, "helper",
+                new CreatureData('@', Palette.CYAN, "helper",
                 ActionSupplier.HP_CHECK(0.3,
                     ActionSupplier.RANGED_ATTACK(ActionSupplier.CHASE(ActionSupplier.WANDER)),
                     ActionSupplier.FLEE(ActionSupplier.RANGED_ATTACK(ActionSupplier.NOTHING))),

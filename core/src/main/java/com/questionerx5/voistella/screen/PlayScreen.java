@@ -159,10 +159,10 @@ public class PlayScreen extends BaseScreen{
         game.fillRect(1, Main.ROWS - 2, (float) BAR_LENGTH * player.health() / player.maxHealth(), 1, Palette.LIME);
 
         game.fillRect(BAR_LENGTH + 2, Main.ROWS - 2, BAR_LENGTH, 1, Palette.BLACK);
-        game.fillRect(BAR_LENGTH + 2, Main.ROWS - 2, (float) BAR_LENGTH * player.mana() / player.maxMana(), 1, Palette.SKY);
+        game.fillRect(BAR_LENGTH + 2, Main.ROWS - 2, (float) BAR_LENGTH * player.mana() / player.maxMana(), 1, Palette.MANA);
 
         game.fillRect(BAR_LENGTH * 2 + 3, Main.ROWS - 2, BAR_LENGTH, 1, Palette.BLACK);
-        game.fillRect(BAR_LENGTH * 2 + 3, Main.ROWS - 2, (float) BAR_LENGTH * player.stamina() / player.maxStamina(), 1, Palette.SALMON);
+        game.fillRect(BAR_LENGTH * 2 + 3, Main.ROWS - 2, (float) BAR_LENGTH * player.stamina() / player.maxStamina(), 1, Palette.STAMINA);
 
         String stats = String.format("HP: %d/%d", player.health(), player.maxHealth());
         // halfway across the bar, then go back half of the text's length, then distribute

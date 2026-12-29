@@ -50,10 +50,10 @@ public class Skill extends Countdown{
             reason += "That skill is on cooldown.\n";
         }
         if(creature.mana() < manaCost){
-            reason += "You don't have enough [Sky Blue]mana[WHITE] for that skill.\n";
+            reason += "You don't have enough [mana]mana[] for that skill.\n";
         }
         if(creature.stamina() < staminaCost){
-            reason += "You don't have enough [PINK]stamina[WHITE] for that skill.\n";
+            reason += "You don't have enough [stamina]stamina[] for that skill.\n";
         }
         return reason.trim();
     }

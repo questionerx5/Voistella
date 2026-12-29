@@ -142,14 +142,22 @@ public class Main extends Game{
                     int closePos = line.indexOf(']', i);
                     if(closePos != -1){
                         if(closePos == i + 1){ // Empty tag = undo last color
-                            // ...
+                            Color.rgba8888ToColor(font.getColor(), colorStack.pop());
+                            i = closePos;
+                            continue;
                         }
                         else{
                             String colorString = line.substring(i + 1, closePos);
-                            // ...
+                            if(Palette.colors.containsKey(colorString)){
+                                colorStack.push(Color.rgba8888(font.getColor()));
+                                Color.rgba8888ToColor(font.getColor(), Palette.colors.get(colorString));
+                                i = closePos;
+                                continue;
+                            }
+                            else{
+                                // Try to read a hex value?
+                            }
                         }
-                        i = closePos;
-                        continue;
                     }
                 }
                 drawCharUncolored(x + charsDrawn, y + lineNum, line.charAt(i));

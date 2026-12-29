@@ -20,10 +20,10 @@ public class AttackAction extends Action{
         if(actor instanceof Creature actorCreature){
             if(actorCreature == target){
                 // Special message if attacking self.
-                actorCreature.emitMessage("@Name attack$ @myself for [RED]~[WHITE] damage.", true, Integer.toString(actorCreature.attack().damage));
+                actorCreature.emitMessage("@Name attack$ @myself for [red]~[] damage.", true, Integer.toString(actorCreature.attack().damage));
             }
             else{
-                actorCreature.emitMessage("@Name attack$ ^ for [RED]~[WHITE] damage.", true, target, true, Integer.toString(actorCreature.attack().damage));
+                actorCreature.emitMessage("@Name attack$ ^ for [red]~[] damage.", true, target, true, Integer.toString(actorCreature.attack().damage));
             }
             // Don't bump in a direction if entities are on different levels.
             if(actorCreature.level() == target.level()){

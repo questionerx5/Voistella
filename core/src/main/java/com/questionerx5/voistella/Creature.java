@@ -380,10 +380,10 @@ public class Creature extends Entity{
     }
     //TODO: use [] instead of this replace stuff
     public boolean messageError(String message){
-        return message("[#FF8080]" + message.replace("[WHITE]", "[#FF8080]") + "[WHITE]");
+        return message("[error]" + message + "[]");
     }
     public boolean messageNotify(String message){
-        return message("[#FFFF80]" + message.replace("[WHITE]", "[#FFFF80]") + "[WHITE]");
+        return message("[warn]" + message + "[]");
     }
 
     // The actors that should be added/removed to levels this goes to.
