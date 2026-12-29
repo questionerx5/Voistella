@@ -121,7 +121,7 @@ public class Main extends Game{
      * @param color The color, as an int from {@link com.github.yellowstonegames.core.DescriptiveColorRgb}
      */
     public void drawChar(float x, float y, char glyph, int color){
-        Color.abgr8888ToColor(font.getColor(), DescriptiveColorRgb.toFloat(color));
+        Color.rgba8888ToColor(font.getColor(), color);
         drawCharUncolored(x, y, glyph);
     }
     
@@ -133,7 +133,7 @@ public class Main extends Game{
     //TODO: Allow color formatting
     public void drawText(float x, float y, String string, int initialColor){
         IntDeque colorStack = new IntDeque();
-        Color.abgr8888ToColor(font.getColor(), DescriptiveColorRgb.toFloat(initialColor));
+        Color.rgba8888ToColor(font.getColor(), initialColor);
         int lineNum = 0;
         for(String line : string.split("\\n")){
             int charsDrawn = 0;
