@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.github.tommyettinger.ds.IntDeque;
 import com.github.yellowstonegames.core.DescriptiveColorRgb;
 import com.github.yellowstonegames.press.SquidInput;
 import com.questionerx5.voistella.screen.BaseScreen;
@@ -130,12 +131,29 @@ public class Main extends Game{
     }
     /** Draws the given String starting at the given grid coordinates. */
     //TODO: Allow color formatting
-    public void drawText(float x, float y, String string, int color){
+    public void drawText(float x, float y, String string, int initialColor){
+        IntDeque colorStack = new IntDeque();
+        Color.abgr8888ToColor(font.getColor(), DescriptiveColorRgb.toFloat(initialColor));
         int lineNum = 0;
-        Color.abgr8888ToColor(font.getColor(), DescriptiveColorRgb.toFloat(color));
         for(String line : string.split("\\n")){
+            int charsDrawn = 0;
             for(int i = 0; i < line.length(); i++){
-                drawCharUncolored(x + i, y + lineNum, line.charAt(i));
+                if(line.charAt(i) == '[' && (i != line.length() - 1 && line.charAt(i) == '[')){
+                    int closePos = line.indexOf(']', i);
+                    if(closePos != -1){
+                        if(closePos == i + 1){ // Empty tag = undo last color
+                            // ...
+                        }
+                        else{
+                            String colorString = line.substring(i + 1, closePos);
+                            // ...
+                        }
+                        i = closePos;
+                        continue;
+                    }
+                }
+                drawCharUncolored(x + charsDrawn, y + lineNum, line.charAt(i));
+                charsDrawn++;
             }
             lineNum++;
         }
