@@ -53,6 +53,8 @@ public class Main extends Game{
 
         // Setup font.
         // TODO: Switch to TextraTypist?
+        // ...it'd be Font::markup, then reading the Layout's glyphs.
+        // or just figure out the needed multiplier to make the font line up exactly with the grid.
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("IosevkaFixed-Extended.ttf"));
         FreeTypeFontParameter parameter = new FreeTypeFontParameter();
         parameter.size = FONT_QUALITY;
@@ -87,6 +89,7 @@ public class Main extends Game{
     public void dispose(){
         batch.dispose();
         font.dispose();
+        pixel.dispose();
     }
 
     // TODO: Have this use a camera (so I don't need to pass in left/top of screen into TargetScreens)
@@ -130,7 +133,6 @@ public class Main extends Game{
         drawText(x, y, string, Palette.WHITE);
     }
     /** Draws the given String starting at the given grid coordinates. */
-    //TODO: Allow color formatting
     public void drawText(float x, float y, String string, int initialColor){
         IntDeque colorStack = new IntDeque();
         Color.rgba8888ToColor(font.getColor(), initialColor);

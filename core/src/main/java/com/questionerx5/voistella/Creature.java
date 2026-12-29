@@ -378,7 +378,6 @@ public class Creature extends Entity{
         }
         return false;
     }
-    //TODO: use [] instead of this replace stuff
     public boolean messageError(String message){
         return message("[error]" + message + "[]");
     }
