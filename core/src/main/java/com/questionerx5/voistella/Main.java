@@ -106,22 +106,22 @@ public class Main extends Game{
     }
 
     /** Draws a character at the given grid coordinates; does not set color. */
-    private void drawChar(float x, float y, char glyph){
+    private void drawCharUncolored(float x, float y, char glyph){
         font.draw(batch, Character.toString(glyph),
             (x + 0.5f) * COLUMN_SCALE - font.getSpaceXadvance() / 2,
             (ROWS - y - 1 + 0.5f) * ROW_SCALE + font.getCapHeight() / 2);
     }
 
     /** Draws the given character at the given grid coordinates, in white. */
-    public void drawText(float x, float y, char glyph){
-        drawText(x, y, glyph, Palette.WHITE);
+    public void drawChar(float x, float y, char glyph){
+        drawChar(x, y, glyph, Palette.WHITE);
     }
     /** Draws the given character at the given grid coordinates.
      * @param color The color, as an int from {@link com.github.yellowstonegames.core.DescriptiveColorRgb}
      */
-    public void drawText(float x, float y, char glyph, int color){
+    public void drawChar(float x, float y, char glyph, int color){
         Color.abgr8888ToColor(font.getColor(), DescriptiveColorRgb.toFloat(color));
-        drawChar(x, y, glyph);
+        drawCharUncolored(x, y, glyph);
     }
     
     /** Draws the given String starting at the given grid coordinates, in white. */
@@ -135,7 +135,7 @@ public class Main extends Game{
         Color.abgr8888ToColor(font.getColor(), DescriptiveColorRgb.toFloat(color));
         for(String line : string.split("\\n")){
             for(int i = 0; i < line.length(); i++){
-                drawChar(x + i, y + lineNum, line.charAt(i));
+                drawCharUncolored(x + i, y + lineNum, line.charAt(i));
             }
             lineNum++;
         }

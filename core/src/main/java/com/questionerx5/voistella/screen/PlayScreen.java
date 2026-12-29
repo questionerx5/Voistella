@@ -100,13 +100,13 @@ public class PlayScreen extends BaseScreen{
                 final float drawY = y - top + MESSAGE_LINES;
                 if(player.canSee(x, y)){
                     game.fillCell(drawX, drawY, level.tile(x, y).bg());
-                    game.drawText(drawX, drawY, level.tile(x, y).glyph(), level.tile(x, y).fg());
+                    game.drawChar(drawX, drawY, level.tile(x, y).glyph(), level.tile(x, y).fg());
                 }
                 else{
                     Tile memory = player.memTileAt(x, y);
                     if(memory != null){
                         game.fillCell(drawX, drawY, DescriptiveColorRgb.darken(memory.bg(), OUT_OF_VIEW_DARKEN));
-                        game.drawText(drawX, drawY, memory.glyph(), DescriptiveColorRgb.darken(memory.fg(), OUT_OF_VIEW_DARKEN));
+                        game.drawChar(drawX, drawY, memory.glyph(), DescriptiveColorRgb.darken(memory.fg(), OUT_OF_VIEW_DARKEN));
                     }
                 }
             }
@@ -128,7 +128,7 @@ public class PlayScreen extends BaseScreen{
             final float drawX = e.pos().x - left;
             final float drawY = e.pos().y - top + MESSAGE_LINES;
             if(e != eventEntity && inDraw(drawX, drawY) && player.canSee(e.pos())){
-                game.drawText(drawX, drawY, e.glyph(), e.color());
+                game.drawChar(drawX, drawY, e.glyph(), e.color());
             }
         }
         for(Entry<Entity, Coord> entry : player.memEntities().entrySet()){
@@ -136,7 +136,7 @@ public class PlayScreen extends BaseScreen{
             final float drawY = entry.getValue().y - top + MESSAGE_LINES;
             final Entity entity = entry.getKey();
             if(entity != eventEntity && inDraw(drawX, drawY) && !player.canSee(entry.getValue())){
-                game.drawText(drawX, drawY, entity.glyph(), DescriptiveColorRgb.darken(entity.color(), OUT_OF_VIEW_DARKEN));
+                game.drawChar(drawX, drawY, entity.glyph(), DescriptiveColorRgb.darken(entity.color(), OUT_OF_VIEW_DARKEN));
             }
         }
         // TODO: draw things in the dying animation so that they don't disappear before the projectile hits them
@@ -179,7 +179,7 @@ public class PlayScreen extends BaseScreen{
         final float drawX = glider.getFloat("x") - left;
         final float drawY = glider.getFloat("y") - top + MESSAGE_LINES;
         if(inDraw(drawX, drawY)){
-            game.drawText(drawX, drawY, glyph, color);
+            game.drawChar(drawX, drawY, glyph, color);
         }
     }
     
