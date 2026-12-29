@@ -138,7 +138,13 @@ public class Main extends Game{
         for(String line : string.split("\\n")){
             int charsDrawn = 0;
             for(int i = 0; i < line.length(); i++){
-                if(line.charAt(i) == '[' && (i != line.length() - 1 && line.charAt(i) == '[')){
+                if(line.charAt(i) == '['){
+                    if(i != line.length() - 1 && line.charAt(i + 1) == '['){
+                        i++;
+                        drawCharUncolored(x + charsDrawn, y + lineNum, '[');
+                        charsDrawn++;
+                        continue;
+                    }
                     int closePos = line.indexOf(']', i);
                     if(closePos != -1){
                         if(closePos == i + 1){ // Empty tag = undo last color
