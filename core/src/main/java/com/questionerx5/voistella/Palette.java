@@ -8,7 +8,7 @@ public class Palette{
 
     public static final int
     BLACK = DescriptiveColorRgb.describe("#000000"),
-    DARKER_GREY = DescriptiveColorRgb.describe("#202020"),
+    DARKER_GREY = DescriptiveColorRgb.describe("#1f1f1f"),
     DARK_GREY = DescriptiveColorRgb.describe("#3f3f3f"),
     GREY = DescriptiveColorRgb.describe("#7f7f7f"),
     LIGHT_GREY = DescriptiveColorRgb.describe("#bfbfbf"),
@@ -17,8 +17,8 @@ public class Palette{
     RED = DescriptiveColorRgb.describe("#ff0000"),
     SALMON = DescriptiveColorRgb.describe("#ff7f7f"),
     ORANGE = DescriptiveColorRgb.describe("#ff7f00"),
-    YELLOW = DescriptiveColorRgb.describe("#ffff00"),
     BROWN = DescriptiveColorRgb.describe("#825132"),
+    YELLOW = DescriptiveColorRgb.describe("#ffff00"),
     LIME = DescriptiveColorRgb.describe("#00ff00"),
     GREEN = DescriptiveColorRgb.describe("#007f00"),
     CYAN = DescriptiveColorRgb.describe("#00ffff"),
@@ -28,8 +28,12 @@ public class Palette{
     STAMINA = SALMON,
     MANA = DescriptiveColorRgb.describe("#3fbfff"),
 
+    STONE_FG = GREY,
+    STONE_WALL = DARK_GREY,
+    STONE_FLOOR = DARKER_GREY,
+
     ERROR = SALMON,
-    WARN = DescriptiveColorRgb.describe("#FFFF7F")
+    WARN = DescriptiveColorRgb.describe("#ffff7f")
     ;
 
     public static final ObjectIntMap<String> colors;
@@ -45,8 +49,8 @@ public class Palette{
         colors.put("red", RED);
         colors.put("salmon", SALMON);
         colors.put("orange", ORANGE);
-        colors.put("yellow", YELLOW);
         colors.put("brown", BROWN);
+        colors.put("yellow", YELLOW);
         colors.put("lime", LIME);
         colors.put("green", GREEN);
         colors.put("cyan", CYAN);

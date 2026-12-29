@@ -5,8 +5,8 @@ import com.github.yellowstonegames.grid.Region;
 
 public enum Tile{
     // Normal tiles.
-    FLOOR('.', Palette.GREY, Palette.DARKER_GREY, TileFlag.UNREPLACEABLE),
-    WALL('#', Palette.GREY, Palette.DARK_GREY, TileFlag.BLOCKING, TileFlag.BLOCKS_LOS, TileFlag.BECOMES_ENTRANCE),
+    FLOOR('.', Palette.STONE_FG, Palette.STONE_FLOOR, TileFlag.UNREPLACEABLE),
+    WALL('#', Palette.STONE_FG, Palette.STONE_WALL, TileFlag.BLOCKING, TileFlag.BLOCKS_LOS, TileFlag.BECOMES_ENTRANCE),
     
     // Tiles used for level generation.
     BLANK(' ', Palette.BLACK, TileFlag.BLOCKING, TileFlag.BLOCKS_LOS, TileFlag.BLANK),
