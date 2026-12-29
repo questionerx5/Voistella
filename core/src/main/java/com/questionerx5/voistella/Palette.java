@@ -33,7 +33,7 @@ public class Palette{
     STONE_FLOOR = DARKER_GREY,
 
     ERROR = SALMON,
-    WARN = DescriptiveColorRgb.describe("#ffff7f")
+    NOTIFY = DescriptiveColorRgb.describe("#ffff7f")
     ;
 
     public static final ObjectIntMap<String> colors;
@@ -61,6 +61,6 @@ public class Palette{
         colors.put("mana", MANA);
 
         colors.put("error", ERROR);
-        colors.put("warn", WARN);
+        colors.put("notify", NOTIFY);
     } 
 }

@@ -55,7 +55,7 @@ public class Creature extends Entity{
         }
         if(health <= 0){
             emitMessage("@Name die$.", true);
-            messageNotify("Press enter to exit...");
+            messageNotify("Press Enter to exit...");
             for(int i = 0; i < inventory.items().length; i++){
                 Item item = inventory.get(i);
                 if(item == null){
@@ -383,7 +383,7 @@ public class Creature extends Entity{
         return message("[error]" + message + "[]");
     }
     public boolean messageNotify(String message){
-        return message("[warn]" + message + "[]");
+        return message("[notify]" + message + "[]");
     }
 
     // The actors that should be added/removed to levels this goes to.
@@ -446,7 +446,7 @@ public class Creature extends Entity{
         Feature feature = level.featureAt(pos);
         if(feature != null && feature.winComponent != null){
             emitMessage("@Name win$.", true);
-            messageNotify("Press enter to exit...");
+            messageNotify("Press Enter to exit...");
         }
     }
     @Override
