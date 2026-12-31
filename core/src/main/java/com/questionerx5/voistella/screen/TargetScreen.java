@@ -149,6 +149,11 @@ public abstract class TargetScreen extends BaseScreen{ // TODO: caption
         }
         return null;
     }
+    
+    @Override
+    public void setCamera(){
+        superScreen.setCamera();
+    }
 
     private void targetMoved(){
         BresenhamLine.line(origin.x, origin.y, target.x, target.y, line); // TODO: think about rounding and walls

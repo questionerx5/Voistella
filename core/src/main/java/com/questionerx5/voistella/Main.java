@@ -5,6 +5,7 @@ package com.questionerx5.voistella;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -29,6 +30,7 @@ public class Main extends Game{
     private static final int FONT_SIZE = 40;
 
     public SpriteBatch batch;
+    public OrthographicCamera camera;
     public FitViewport viewport;
     public BitmapFont font;
     public Texture pixel;
@@ -39,7 +41,8 @@ public class Main extends Game{
     @Override
     public void create(){
         batch = new SpriteBatch();
-        viewport = new FitViewport(COLUMNS * COLUMN_SCALE, ROWS * ROW_SCALE);
+        camera = new OrthographicCamera();
+        viewport = new FitViewport(COLUMNS * COLUMN_SCALE, ROWS * ROW_SCALE, camera);
         pixel = new Texture("one singular pixel.png");
 
         input = new SquidInput((key, alt, ctrl, shift) -> {
@@ -72,6 +75,7 @@ public class Main extends Game{
     public void render(){
         ScreenUtils.clear(Color.BLACK);
 
+        screen.setCamera();
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();

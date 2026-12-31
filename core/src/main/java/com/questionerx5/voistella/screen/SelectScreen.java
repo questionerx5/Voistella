@@ -82,6 +82,11 @@ public abstract class SelectScreen extends BaseScreen{ // TODO readd caption
         return action(index);
     }
 
+    @Override
+    public void setCamera(){
+        superScreen.setCamera();
+    }
+
     private boolean firstPage(){
         return page <= 0;
     }

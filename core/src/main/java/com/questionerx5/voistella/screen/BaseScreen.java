@@ -13,6 +13,9 @@ public abstract class BaseScreen implements Screen{
     }
 
     public abstract BaseScreen handle(char key, boolean alt, boolean ctrl, boolean shift);
+    public void setCamera(){
+        // Only PlayScreen needs to move the camera around (might need to center the camera for other screens though)
+    }
 
     @Override
     public void show(){
