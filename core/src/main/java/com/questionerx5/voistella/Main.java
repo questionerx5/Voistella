@@ -32,6 +32,7 @@ public class Main extends Game{
     public SpriteBatch batch;
     public OrthographicCamera camera;
     public FitViewport viewport;
+    public FitViewport uiViewport;
     public BitmapFont font;
     public Texture pixel;
     public SquidInput input;
@@ -43,6 +44,7 @@ public class Main extends Game{
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         viewport = new FitViewport(COLUMNS * COLUMN_SCALE, ROWS * ROW_SCALE, camera);
+        uiViewport = new FitViewport(COLUMNS * COLUMN_SCALE, ROWS * ROW_SCALE);
         pixel = new Texture("one singular pixel.png");
 
         input = new SquidInput((key, alt, ctrl, shift) -> {
@@ -73,19 +75,23 @@ public class Main extends Game{
 
     @Override
     public void render(){
+        if(input.hasNext()){
+            input.drain();
+        }
+
         ScreenUtils.clear(Color.BLACK);
 
         screen.setCamera();
         viewport.apply();
         batch.setProjectionMatrix(viewport.getCamera().combined);
         batch.begin();
-
         super.render();
+        batch.end();
 
-        if(input.hasNext()){
-            input.drain();
-        }
-
+        uiViewport.apply();
+        batch.setProjectionMatrix(uiViewport.getCamera().combined);
+        batch.begin();
+        if(screen != null) screen.renderUi(Gdx.graphics.getDeltaTime());
         batch.end();
     }
 
@@ -144,6 +150,7 @@ public class Main extends Game{
         for(String line : string.split("\\n")){
             int charsDrawn = 0;
             for(int i = 0; i < line.length(); i++){
+                // yes, this is reinventing the wheel
                 if(line.charAt(i) == '['){
                     if(i != line.length() - 1 && line.charAt(i + 1) == '['){
                         drawCharUncolored(x + charsDrawn, y + lineNum, '[');

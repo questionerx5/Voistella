@@ -12,6 +12,7 @@ public abstract class BaseScreen implements Screen{
         this.game = game;
     }
 
+    public void renderUi(float delta){} // TODO: this should be abstract, currently not abstract so code compiles
     public abstract BaseScreen handle(char key, boolean alt, boolean ctrl, boolean shift);
     public void setCamera(){
         // Only PlayScreen needs to move the camera around (might need to center the camera for other screens though)
@@ -30,6 +31,7 @@ public abstract class BaseScreen implements Screen{
 
         // Resize your screen here. The parameters represent the new window size.
         game.viewport.update(width, height, true);
+        game.uiViewport.update(width, height, true);
     }
 
     @Override
